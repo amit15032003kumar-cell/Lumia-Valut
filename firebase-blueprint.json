@@ -1,0 +1,263 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile and interface preferences for a Lumina Vault account.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the vault owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Display name shown in the user's private workspace."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"],
+          "description": "Preferred color theme for night-time accessibility."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 254,
+          "description": "Verified Gmail / Google account email associated with this private vault."
+        },
+        "privatePinHash": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64,
+          "pattern": "^([a-f0-9]{64})?$",
+          "description": "Salted SHA-256 hex digest of the user's Personal Private Vault lock PIN."
+        },
+        "privatePinSalt": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32,
+          "pattern": "^([a-f0-9]{32})?$",
+          "description": "Random 16-byte hex salt paired with privatePinHash."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the user vault was initialized."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when preferences were last updated."
+        }
+      },
+      "required": ["ownerUid", "displayName", "theme", "createdAt", "updatedAt"]
+    },
+    "Album": {
+      "title": "Album",
+      "description": "A user-defined custom photo album inside the private vault.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique identifier for the album."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the album owner."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Human-readable album name."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240,
+          "description": "Optional short description of the album."
+        },
+        "coverPreviewUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 350000,
+          "description": "Optional optimized WebP data URL used as the album cover thumbnail."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the album was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the album was last modified."
+        }
+      },
+      "required": ["id", "ownerUid", "name", "description", "coverPreviewUrl", "createdAt", "updatedAt"]
+    },
+    "Photo": {
+      "title": "Photo",
+      "description": "Metadata and fast-loading WebP preview for an uploaded high-resolution photograph.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique identifier for the photo."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the photo owner."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display title of the photograph."
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180,
+          "description": "Original filename used when downloading the high-resolution image."
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 64,
+          "pattern": "^image\\/[a-zA-Z0-9.+-]+$",
+          "description": "MIME type of the original uploaded image."
+        },
+        "originalSizeBytes": {
+          "type": "integer",
+          "description": "Original file size in bytes (up to 16MB)."
+        },
+        "width": {
+          "type": "integer",
+          "description": "Original image width in pixels."
+        },
+        "height": {
+          "type": "integer",
+          "description": "Original image height in pixels."
+        },
+        "albumId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128,
+          "pattern": "^([a-zA-Z0-9_\\-]+)?$",
+          "description": "Target custom album ID, or empty string if uncategorized."
+        },
+        "previewDataUrl": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 350000,
+          "description": "Optimized WebP data URL for instant 3D carousel and gallery rendering."
+        },
+        "chunkCount": {
+          "type": "integer",
+          "description": "Number of high-resolution binary chunks stored in the chunks subcollection."
+        },
+        "isPrivate": {
+          "type": "boolean",
+          "description": "Whether the photograph is locked inside the PIN-protected Personal Private Vault."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the photo was uploaded."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the photo metadata was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "title",
+        "fileName",
+        "mimeType",
+        "originalSizeBytes",
+        "width",
+        "height",
+        "albumId",
+        "previewDataUrl",
+        "chunkCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PhotoChunk": {
+      "title": "PhotoChunk",
+      "description": "Immutable slice of a high-resolution photograph stored beneath its parent Photo document.",
+      "type": "object",
+      "properties": {
+        "chunkIndex": {
+          "type": "integer",
+          "description": "Zero-based sequential order of this base64 slice."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the photo owner."
+        },
+        "photoId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent photo document ID."
+        },
+        "data": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 550000,
+          "description": "Base64-encoded binary slice of the original high-resolution image."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the chunk was written."
+        }
+      },
+      "required": ["chunkIndex", "ownerUid", "photoId", "data", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-private profile and theme preferences."
+    },
+    "/users/{userId}/albums/{albumId}": {
+      "schema": { "$ref": "#/entities/Album" },
+      "description": "Custom photo albums belonging strictly to the authenticated owner."
+    },
+    "/users/{userId}/photos/{photoId}": {
+      "schema": { "$ref": "#/entities/Photo" },
+      "description": "Photo metadata and optimized WebP display previews belonging strictly to the owner."
+    },
+    "/users/{userId}/photos/{photoId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/PhotoChunk" },
+      "description": "Immutable base64 chunks enabling scalable multi-megabyte high-resolution image storage."
+    }
+  }
+}

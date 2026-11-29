@@ -1,0 +1,220 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #ffffff;
+  --bg-surface: rgba(255, 255, 255, 0.82);
+  --bg-surface-strong: rgba(255, 255, 255, 0.94);
+  --border-glass: rgba(0, 0, 0, 0.11);
+  --border-highlight: rgba(255, 255, 255, 1);
+  --text-primary: #000000;
+  --text-secondary: #525252;
+  --accent-primary: #000000;
+  --photo-frame-bg: #000000;
+  --photo-border: #000000;
+  --photo-border-width: 1px;
+  --photo-image-border: #000000;
+  --bg-dot-color: rgba(0, 0, 0, 0.055);
+  --bg-orb-color: rgba(0, 0, 0, 0.055);
+  --bg-orb-color-soft: rgba(0, 0, 0, 0.032);
+  --card-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.16), 0 6px 16px -10px rgba(0, 0, 0, 0.08);
+  --card-shadow-hover: 0 30px 60px -20px rgba(0, 0, 0, 0.24), 0 12px 26px -12px rgba(0, 0, 0, 0.14);
+}
+
+.dark {
+  --bg-canvas: #000000;
+  --bg-surface: rgba(12, 12, 12, 0.78);
+  --bg-surface-strong: rgba(10, 10, 10, 0.92);
+  --border-glass: rgba(255, 255, 255, 0.15);
+  --border-highlight: rgba(255, 255, 255, 0.12);
+  --text-primary: #ffffff;
+  --text-secondary: #a3a3a3;
+  --accent-primary: #ffffff;
+  --photo-frame-bg: #000000;
+  --photo-border: #000000;
+  --photo-border-width: 1px;
+  --photo-image-border: #000000;
+  --bg-dot-color: rgba(255, 255, 255, 0.06);
+  --bg-orb-color: rgba(255, 255, 255, 0.085);
+  --bg-orb-color-soft: rgba(255, 255, 255, 0.045);
+  --card-shadow: 0 24px 56px -22px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  --card-shadow-hover: 0 34px 72px -18px rgba(0, 0, 0, 0.96), 0 0 0 1px rgba(255, 255, 255, 0.26);
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark html,
+  html.dark {
+    letter-spacing: 0.008em;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Crisp Monochrome Glass Surfaces (GPU-optimized — zero heavy backdrop blur per card) */
+.glass-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glass);
+  box-shadow: inset 0 1px 0 0 var(--border-highlight);
+}
+
+.glass-panel-strong {
+  background: var(--bg-surface-strong);
+  border: 1px solid var(--border-glass);
+  box-shadow: inset 0 1px 0 0 var(--border-highlight);
+}
+
+/* Picture Card Borders: Crisp solid black in light mode, hairline monochrome in dark mode */
+.photo-stage-frame {
+  background: var(--photo-frame-bg);
+  border: var(--photo-border-width) solid var(--photo-border);
+}
+
+.photo-card-frame {
+  border: var(--photo-border-width) solid var(--photo-border);
+}
+
+.photo-image-frame {
+  border: var(--photo-border-width) solid var(--photo-image-border);
+}
+
+.glass-card-shadow {
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-shadow:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Aesthetic Monochrome Animated Background Layers (GPU-composited) */
+.bg-dot-matrix {
+  background-image: radial-gradient(var(--bg-dot-color) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 42%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 42%, #000 35%, transparent 100%);
+}
+
+@keyframes orbDriftA {
+  0%, 100% {
+    transform: translate3d(-5%, -3%, 0);
+  }
+  50% {
+    transform: translate3d(6%, 5%, 0);
+  }
+}
+
+@keyframes orbDriftB {
+  0%, 100% {
+    transform: translate3d(5%, 3%, 0);
+  }
+  50% {
+    transform: translate3d(-6%, -5%, 0);
+  }
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  contain: strict;
+}
+
+.bg-orb-1 {
+  top: -12%;
+  left: -8%;
+  width: 48vw;
+  height: 48vw;
+  max-width: 620px;
+  max-height: 620px;
+  background: radial-gradient(circle, var(--bg-orb-color) 0%, transparent 68%);
+  animation: orbDriftA 26s ease-in-out infinite;
+}
+
+.bg-orb-2 {
+  bottom: -14%;
+  right: -10%;
+  width: 46vw;
+  height: 46vw;
+  max-width: 600px;
+  max-height: 600px;
+  background: radial-gradient(circle, var(--bg-orb-color-soft) 0%, transparent 68%);
+  animation: orbDriftB 32s ease-in-out infinite;
+}
+
+/* Soft Ambient Floating Card Drift (GPU-composited only) */
+@keyframes ambientFloat {
+  0%, 100% {
+    transform: translate3d(0, -4px, 0);
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+.ambient-float {
+  animation-name: ambientFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.ambient-float:hover {
+  animation-play-state: paused;
+}
+
+/* 3D Perspective Stage Utilities */
+.stage-3d {
+  perspective: 1950px;
+  perspective-origin: 50% 48%;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-visible {
+  backface-visibility: visible;
+}
+
+/* Hide scrollbars on horizontal filter rails while keeping touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-float,
+  .bg-orb {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
